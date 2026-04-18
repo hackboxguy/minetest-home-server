@@ -19,7 +19,7 @@ services:
     stdin_open: true
     tty: true
     ports:
-      - "30000:30000/udp"
+      - "${GAME_PORT_MINECLONIA:-30000}:30000/udp"
     volumes:
       - ./worlds/mineclonia:/luanti/luanti/worlds/world
       - ./config/mineclonia-offline.conf:/luanti/luanti/config/luanti.conf
@@ -40,7 +40,7 @@ services:
     stdin_open: true
     tty: true
     ports:
-      - "30001:30000/udp"
+      - "${GAME_PORT_VOXELIBRE:-30001}:30000/udp"
     volumes:
       - ./worlds/voxelibre:/luanti/luanti/worlds/world
       - ./config/voxelibre-offline.conf:/luanti/luanti/config/luanti.conf

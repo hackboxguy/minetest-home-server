@@ -12,6 +12,8 @@
 #   GAME_SEED=12345 (world generation seed, only for new worlds)
 #   MTUI_PORT_MINECLONIA=8000 (web admin for Mineclonia)
 #   MTUI_PORT_VOXELIBRE=8001 (web admin for VoxeLibre)
+#   GAME_PORT_MINECLONIA=30000 (game server port for Mineclonia)
+#   GAME_PORT_VOXELIBRE=30001 (game server port for VoxeLibre)
 
 services:
   mineclonia:
@@ -21,7 +23,7 @@ services:
     stdin_open: true
     tty: true
     ports:
-      - "30000:30000/udp"
+      - "${GAME_PORT_MINECLONIA:-30000}:30000/udp"
     volumes:
       - ./worlds/mineclonia:/luanti/luanti/worlds/world
       - ./config/mineclonia.conf:/luanti/luanti/config/luanti.conf
@@ -39,7 +41,7 @@ services:
     stdin_open: true
     tty: true
     ports:
-      - "30001:30000/udp"
+      - "${GAME_PORT_VOXELIBRE:-30001}:30000/udp"
     volumes:
       - ./worlds/voxelibre:/luanti/luanti/worlds/world
       - ./config/voxelibre.conf:/luanti/luanti/config/luanti.conf
