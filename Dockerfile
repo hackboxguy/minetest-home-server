@@ -105,14 +105,6 @@ RUN set -e; \
     mv skinsdb-* skinsdb; \
     rm skinsdb.zip
 
-# Awards - achievements for players
-RUN set -e; \
-    (wget -O awards.zip https://github.com/minetest-mods/awards/archive/refs/heads/master.zip || \
-     wget -O awards.zip https://github.com/minetest-mods/awards/archive/refs/heads/main.zip); \
-    unzip awards.zip; \
-    mv awards-* awards; \
-    rm awards.zip
-
 # Protector - area/plot protection (ContentDB source for stability)
 RUN set -e; \
     wget -O protector.zip https://content.minetest.net/packages/TenPlus1/protector/download/; \
